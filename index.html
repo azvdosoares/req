@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exercícios de Eletricidade</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#f0f2f5;
+    color:#222;
+    padding:20px;
+    user-select:none;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+}
+
+h1{
+    text-align:center;
+    color:#0b5394;
+    margin-bottom:20px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    margin-bottom:25px;
+    border-radius:15px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+h2{
+    color:#134f5c;
+    margin-bottom:15px;
+}
+
+.info{
+    background:#fff4cc;
+    padding:15px;
+    border-radius:10px;
+    margin-bottom:20px;
+    font-weight:bold;
+    text-align:center;
+}
+
+.questao{
+    background:#eef4ff;
+    padding:15px;
+    margin-top:15px;
+    border-left:6px solid #0b5394;
+    border-radius:10px;
+    font-size:18px;
+    line-height:1.6;
+}
+
+button{
+    padding:12px 20px;
+    border:none;
+    background:#0b5394;
+    color:white;
+    border-radius:10px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#073763;
+}
+
+.resistor-box{
+    margin-bottom:25px;
+    padding:15px;
+    background:#fafafa;
+    border-radius:12px;
+    border:1px solid #ddd;
+}
+
+svg{
+    width:100%;
+    max-width:500px;
+    display:block;
+    margin:auto;
+}
+
+footer{
+    text-align:center;
+    margin-top:30px;
+    color:#666;
+    font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Exercícios de Eletricidade Básica</h1>
+
+<div class="info">
+Questões liberadas aleatoriamente. 
+Os resistores possuem faixas douradas e prateadas.
+</div>
+
+<div class="card">
+<h2>Questões de Lei de Ohm</h2>
+
+<button onclick="proximaQuestao()">
+Liberar Próxima Questão
+</button>
+
+<div id="questoes"></div>
+</div>
+
+<div class="card">
+<h2>Resistores por Código de Cores</h2>
+<div id="resistores"></div>
+</div>
+
+<footer>
+JÉFFERSON AZEVEDO ©
+</footer>
+
+</div>
+
+<script>
+
+// =====================================
+// BLOQUEIO DE CÓPIA
+// =====================================
+
+document.addEventListener('contextmenu', e => e.preventDefault());
+
+document.addEventListener('copy', e => e.preventDefault());
+
+document.addEventListener('cut', e => e.preventDefault());
+
+document.addEventListener('paste', e => e.preventDefault());
+
+document.addEventListener('keydown', function(e){
+
+    if(e.ctrlKey && 
+    ['c','u','x','s','a','p'].includes(e.key.toLowerCase())){
+        e.preventDefault();
+    }
+
+});
+
+// =====================================
+// QUESTÕES
+// =====================================
+
+const questoesBase = [
+
+"Um circuito possui tensão de 12V e resistência de 6Ω. Calcule a corrente elétrica.",
+
+"Um resistor de 20Ω é ligado em uma fonte de 120V. Determine a corrente.",
+
+"Um aparelho consome 60W em 12V. Calcule a corrente.",
+
+"Um circuito possui corrente de 4A e resistência de 10Ω. Determine a tensão.",
+
+"Calcule a potência de um circuito com 24V e corrente de 3A.",
+
+"Uma lâmpada opera em 127V e consome 2A. Qual sua potência?",
+
+"Calcule a resistência de um circuito com tensão de 220V e corrente de 5A.",
+
+"Um chuveiro consome 5500W em 220V. Qual a corrente?",
+
+"Determine a potência de um equipamento que opera em 110V e 10A.",
+
+"Calcule a corrente em um resistor de 8Ω submetido a 32V.",
+
+"Uma bateria fornece 18V para um circuito de 3Ω. Determine a corrente.",
+
+"Um motor trabalha com corrente de 15A e tensão de 220V. Determine a potência.",
+
+"Determine a resistência de um equipamento de 100W ligado em 20V.",
+
+"Calcule a tensão em um circuito com resistência de 15Ω e corrente de 2A.",
+
+"Uma TV consome 200W em 127V. Determine a corrente.",
+
+"Um circuito possui potência de 150W e corrente de 5A. Determine a tensão.",
+
+"Calcule a potência dissipada em um resistor de 12Ω percorrido por corrente de 2A.",
+
+"Determine a resistência de um circuito que consome 10A em 100V.",
+
+"Um circuito possui 48V e corrente de 6A. Determine a potência.",
+
+"Calcule a corrente elétrica de um aparelho de 880W em 220V.",
+
+"Determine a tensão de um circuito que dissipa 300W com corrente de 3A.",
+
+"Um resistor de 25Ω é ligado em 100V. Determine a corrente.",
+
+"Calcule a potência de um circuito de 50V e 4A.",
+
+"Determine a resistência de um circuito com 240V e 8A.",
+
+"Uma lâmpada de 100W funciona em 220V. Determine a corrente.",
+
+"Calcule a tensão em um circuito com resistência de 40Ω e corrente de 2A.",
+
+"Determine a potência em um circuito de 127V com corrente de 1,5A.",
+
+"Calcule a resistência de um aparelho de 2000W ligado em 220V.",
+
+"Um circuito possui tensão de 60V e resistência de 12Ω. Calcule a corrente.",
+
+"Determine a potência de um resistor de 5Ω percorrido por corrente de 4A.",
+
+// +20 NOVAS
+
+"Um circuito possui 90V e resistência de 30Ω. Determine a corrente.",
+
+"Calcule a resistência de um circuito de 110V com corrente de 11A.",
+
+"Uma carga elétrica consome 360W em 120V. Determine a corrente.",
+
+"Calcule a potência de um circuito com tensão de 48V e corrente de 5A.",
+
+"Determine a tensão em um resistor de 50Ω percorrido por 2A.",
+
+"Um circuito possui corrente de 8A e resistência de 25Ω. Determine a tensão.",
+
+"Calcule a resistência de um equipamento de 440W ligado em 220V.",
+
+"Uma fonte fornece 24V para um resistor de 4Ω. Determine a corrente.",
+
+"Determine a potência consumida por um circuito de 12V e 6A.",
+
+"Calcule a corrente elétrica de um aparelho de 1500W em 127V.",
+
+"Determine a resistência de um circuito de 100V com corrente de 20A.",
+
+"Uma lâmpada de 60W funciona em 120V. Determine a corrente.",
+
+"Calcule a potência de um resistor de 10Ω percorrido por corrente de 3A.",
+
+"Determine a tensão de um equipamento de 500W com corrente de 5A.",
+
+"Um circuito possui tensão de 72V e resistência de 9Ω. Calcule a corrente.",
+
+"Calcule a resistência de um aparelho de 3000W ligado em 220V.",
+
+"Determine a potência de um circuito com corrente de 7A e tensão de 127V.",
+
+"Calcule a corrente em um resistor de 15Ω submetido a 45V.",
+
+"Determine a tensão em um circuito de 8Ω percorrido por corrente de 9A.",
+
+"Calcule a resistência de um equipamento que consome 2A em 24V."
+
+];
+
+// =====================================
+// EMBARALHAR QUESTÕES
+// =====================================
+
+function embaralhar(array){
+
+    return array.sort(() => Math.random() - 0.5);
+
+}
+
+const questoes = embaralhar([...questoesBase]);
+
+const divQuestoes = document.getElementById('questoes');
+
+let indiceQuestao = 0;
+
+// =====================================
+// MOSTRAR QUESTÕES
+// =====================================
+
+function proximaQuestao(){
+
+    if(indiceQuestao >= questoes.length){
+
+        alert("Todas as questões foram liberadas.");
+
+        return;
+    }
+
+    divQuestoes.innerHTML = `
+    <div class="questao">
+        <strong>${indiceQuestao + 1}.</strong>
+        ${questoes[indiceQuestao]}
+    </div>
+    `;
+
+    indiceQuestao++;
+
+}
+
+proximaQuestao();
+
+// =====================================
+// RESISTORES
+// =====================================
+
+const cores = [
+
+['brown','black','red','gold'],
+['red','violet','orange','silver'],
+['yellow','violet','brown','gold'],
+['green','blue','red','silver'],
+['blue','gray','orange','gold'],
+['white','brown','red','silver'],
+['orange','orange','brown','gold'],
+['red','red','brown','silver'],
+['brown','green','red','gold'],
+['yellow','black','orange','silver'],
+
+['gray','red','red','gold'],
+['blue','red','brown','silver'],
+['green','brown','orange','gold'],
+['orange','white','brown','silver'],
+['red','green','orange','gold'],
+['brown','black','orange','silver'],
+['violet','green','red','gold'],
+['blue','green','brown','silver'],
+['yellow','red','red','gold'],
+['green','gray','orange','silver'],
+
+['red','black','red','gold'],
+['brown','red','orange','silver'],
+['orange','green','brown','gold'],
+['yellow','blue','red','silver'],
+['green','red','brown','gold'],
+['gray','gray','orange','silver'],
+['violet','yellow','brown','gold'],
+['brown','blue','red','silver'],
+['red','white','orange','gold'],
+['green','black','red','silver'],
+
+['brown','gray','red','gold'],
+['red','blue','orange','silver'],
+['yellow','green','brown','gold'],
+['green','red','red','silver'],
+['blue','black','orange','gold'],
+['white','red','brown','silver'],
+['orange','brown','red','gold'],
+['red','yellow','brown','silver'],
+['brown','orange','red','gold'],
+['yellow','gray','orange','silver'],
+
+['gray','green','red','gold'],
+['blue','yellow','brown','silver'],
+['green','white','orange','gold'],
+['orange','gray','brown','silver'],
+['red','blue','orange','gold'],
+['brown','yellow','orange','silver'],
+['violet','black','red','gold'],
+['blue','orange','brown','silver'],
+['yellow','white','red','gold'],
+['green','yellow','orange','silver'],
+
+['red','gray','red','gold'],
+['brown','white','orange','silver'],
+['orange','red','brown','gold'],
+['yellow','orange','red','silver'],
+['green','blue','brown','gold'],
+['gray','black','orange','silver'],
+['violet','red','brown','gold'],
+['brown','violet','red','silver'],
+['red','orange','orange','gold'],
+['green','brown','red','silver']
+
+];
+
+const resistoresDiv = document.getElementById('resistores');
+
+// =====================================
+// GERAR RESISTORES
+// =====================================
+
+cores.forEach((c, i)=>{
+
+    resistoresDiv.innerHTML += `
+
+    <div class="resistor-box">
+
+        <p>
+        <strong>Resistor ${i+1}</strong><br><br>
+
+        Faixas:
+        <b>
+        ${c[0]},
+        ${c[1]},
+        ${c[2]},
+        ${c[3]}
+        </b>
+        </p>
+
+        <svg height="120" viewBox="0 0 500 120">
+
+            <line x1="0" y1="60" x2="120" y2="60"
+            stroke="black" stroke-width="6"/>
+
+            <line x1="380" y1="60" x2="500" y2="60"
+            stroke="black" stroke-width="6"/>
+
+            <rect x="120" y="25"
+            width="260"
+            height="70"
+            rx="20"
+            fill="#d9b38c"
+            stroke="black"
+            stroke-width="3"/>
+
+            <rect x="160" y="25"
+            width="20"
+            height="70"
+            fill="${c[0]}"/>
+
+            <rect x="210" y="25"
+            width="20"
+            height="70"
+            fill="${c[1]}"/>
+
+            <rect x="260" y="25"
+            width="20"
+            height="70"
+            fill="${c[2]}"/>
+
+            <rect x="330" y="25"
+            width="20"
+            height="70"
+            fill="${c[3]}"/>
+
+        </svg>
+
+    </div>
+
+    `;
+
+});
+
+</script>
+
+</body>
+</html>
